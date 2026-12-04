@@ -1,0 +1,87 @@
+/*
+VOICE: loud, sunburnt, joyful
+IDEA: a beach festival poster: striped sun over the sea
+PICTURE: a sun that sinks into rolling waves as you scroll
+COLOUR and TYPE: sunburnt pink field, sun yellow, sea glass, plum ink; Bowlby One with Work Sans
+LAYOUT: poster hero with countdown, equaliser strip, lineup tabs, a stage-by-stage timetable
+*/
+:root {
+  color-scheme: light dark;
+  --pink: #f45d8a; --sun: #ffd23f; --glass: #6fd3c2; --plum: #1b0d1a;
+  --bg: light-dark(#fff4ec, #1b0d1a); --ink: light-dark(#1b0d1a, #ffeef3); --muted: light-dark(#6b4a5c, #d4b3c3);
+  --card: light-dark(#ffffff, #2a1628); --line: light-dark(#1b0d1a22, #ffeef322);
+}
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Work Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; line-height: .95; margin: 0 0 14px; text-wrap: balance; }
+h1 { font-size: clamp(56px, 10vw, 128px); }
+h2 { font-size: clamp(36px, 5.5vw, 60px); }
+h3 { font-size: 24px; }
+p { margin: 0 0 12px; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.band { padding: clamp(48px, 7vw, 96px) max(5vw, 16px); }
+.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px max(5vw, 16px); background: #1b0d1aee; color: #fff4ec; }
+.nav nav { display: flex; gap: 20px; }
+.nav nav a { text-decoration: none; font-weight: 600; padding: 8px 0; }
+.logo { font: 400 24px "Bowlby One", sans-serif; text-decoration: none; color: var(--sun); }
+.hero { background: var(--pink); color: var(--plum); padding: 100px max(5vw, 16px) 40px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.lead { font-size: 19px; font-weight: 600; max-width: 36ch; }
+.sun { width: 100%; height: auto; display: block; }
+.count { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cell { background: var(--plum); color: var(--sun); border-radius: 16px; padding: 10px 14px; text-align: center; }
+.cell span:last-child { display: block; color: #ffeef3; font-size: 13px; font-weight: 600; }
+.num { display: flex; font: 400 clamp(28px, 4vw, 42px)/1 "Bowlby One", sans-serif; font-variant-numeric: tabular-nums; }
+.dg { display: inline-flex; overflow: hidden; height: 1.1em; }
+.dg > span { display: inline-block; }
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 80px; padding: 0 max(5vw, 16px); background: var(--plum); overflow: hidden; }
+.eq i { flex: 1; height: 70%; background: linear-gradient(var(--sun), var(--pink)); border-radius: 4px 4px 0 0; transform-origin: bottom; }
+.lineup { background: var(--bg); }
+.days { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); margin: 16px 0 28px; }
+.days button { position: relative; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: none; color: var(--ink); font-weight: 800; }
+.days button.on { color: var(--plum); }
+.days.small button { min-height: 40px; padding: 0 14px; }
+.days.small button.on { background: var(--sun); }
+.blob { position: absolute; inset: 0; border-radius: 999px; background: var(--sun); }
+.dl { position: relative; }
+.acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.act { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 20px; background: var(--card); border: 2px solid var(--line); }
+.act.head { background: var(--plum); color: #ffeef3; border-color: var(--plum); }
+.act.head .act-name { color: var(--sun); font-size: clamp(28px, 4vw, 40px); }
+.act-name { font: 400 clamp(22px, 3vw, 30px)/1 "Bowlby One", sans-serif; margin: 0 0 4px; }
+.act-meta { margin: 0; color: var(--muted); font-weight: 600; }
+.act.head .act-meta { color: #d4b3c3; }
+.star { width: 52px; height: 52px; flex: none; border-radius: 50%; border: 2px solid currentColor; background: none; color: inherit; display: grid; place-items: center; }
+.star svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.star.on { background: var(--sun); border-color: var(--sun); color: var(--plum); }
+.star.on svg { fill: var(--plum); }
+.plan { background: var(--glass); color: var(--plum); }
+.plan-top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.plan .days { background: #ffffff; border-color: var(--plum); margin: 0; }
+.plan .days button { color: var(--plum); }
+.picked { font-weight: 800; margin: 0; }
+.clash { background: var(--plum); color: var(--sun); font-weight: 600; padding: 12px 16px; border-radius: 14px; margin-top: 16px; overflow: hidden; }
+.tt { position: relative; display: grid; grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.tt-hours { position: relative; margin-top: 36px; height: 540px; }
+.tt-hours span { position: absolute; left: 0; font-size: 12px; font-weight: 600; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.tt-head { font: 400 18px "Bowlby One", sans-serif; height: 28px; margin: 0 0 8px; }
+.tt-body { position: relative; height: 540px; border-radius: 16px; background: repeating-linear-gradient(#1b0d1a14 0 1px, transparent 1px 56.8px), #ffffff66; }
+.blk { position: absolute; left: 4px; right: 4px; border-radius: 10px; border: 2px dashed #1b0d1a55; background: #ffffff88; color: var(--plum); padding: 4px 8px; text-align: left; display: flex; flex-direction: column; overflow: hidden; font-size: 12px; line-height: 1.2; }
+.blk b { font-size: 13px; }
+.blk.on { background: var(--plum); color: var(--sun); border: 2px solid var(--plum); }
+.blk.bad { background: #ff4f7b; color: #fff; border: 2px solid var(--plum); box-shadow: 0 0 0 3px var(--sun); }
+.info { background: var(--bg); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.info-card { background: var(--sun); color: var(--plum); border-radius: 24px; padding: 24px; border: 2px solid var(--plum); box-shadow: 6px 6px 0 var(--plum); }
+.foot { padding: 32px max(5vw, 16px); background: var(--plum); color: #d4b3c3; font-size: 14px; }
+@media (max-width: 860px) {
+  .hero-grid, .cards { grid-template-columns: minmax(0, 1fr); }
+  .tt { grid-template-columns: 40px repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .blk span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
